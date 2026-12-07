@@ -2,11 +2,11 @@
 
 ### Marketing Analytics para transformar dados de campanhas em decisões
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![HTML5](docs/badges/badge-972b76a1e9b7e801620d.svg)
+![CSS3](docs/badges/badge-fa27712b692b5cdd136f.svg)
+![JavaScript](docs/badges/badge-f374a07cd7593fb1efac.svg)
+![JSON](docs/badges/badge-1c333cf0d6e919740e4e.svg)
+![Vercel](docs/badges/badge-9e7909029ec7247c0590.svg)
 
 > **Dados → KPIs → Diagnóstico → Recomendação → Decisão**
 
