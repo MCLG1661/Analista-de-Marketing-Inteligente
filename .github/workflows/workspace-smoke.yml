@@ -19,7 +19,7 @@ jobs:
             const browser = await chromium.launch();
             const page = await browser.newPage({viewport:{width:1440,height:900}});
             await page.goto('http://localhost:8000', {waitUntil:'domcontentloaded'});
-            await page.waitForFunction(() => document.querySelector('[data-kpi="roas"]').textContent.includes('3,08'));
+            await page.waitForFunction(() => document.querySelector('[data-kpi="roas"]').textContent.trim() === '3.08x');
             if (await page.locator('#channelPerformance tr').count() !== 4) throw Error('Channel count');
             await page.locator('.feedback-box summary').click();
             await page.locator('#feedback-form textarea').fill('Teste de interface');
