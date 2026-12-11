@@ -47,6 +47,7 @@
 
 
 <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
 
     <!-- ======================================================
          SIDEBAR
@@ -194,7 +195,8 @@
         </header>
 
 
-        <main class="dashboard-content">
+        <main class="dashboard-content" id="main-content">
+            <div class="workspace-intro"><span class="workspace-label">MIA / ANALYTICS WORKSPACE</span><h2>Da performance à decisão.</h2><p>Explore resultados, identifique oportunidades e priorize ações com base nos indicadores da campanha.</p><div class="workspace-actions"><a href="#performance">Comparar canais</a><a href="#recommendations">Ver recomendações</a></div><span class="demo-note">Dados simulados · Motor analítico baseado em regras</span></div>
 
 
             <!-- ==================================================
@@ -1045,7 +1047,10 @@
             </section>
 
 
-        </main>
+        <section class="feedback-box" aria-labelledby="feedback-title">
+<div><span class="section-label">FEEDBACK &amp; SUPPORT</span><h2 id="feedback-title">Ajude-nos a evoluir o MIA</h2><p>Encontrou um problema ou tem uma sugestão?</p></div>
+<details><summary>Enviar feedback</summary><form id="feedback-form"><p>Não inclua dados confidenciais. O envio será concluído no seu aplicativo de e-mail.</p><div class="feedback-grid"><label>Categoria<select name="category"><option>Erro funcional</option><option>Navegação</option><option>Responsividade</option><option>Visualização</option><option>Desempenho</option><option>Sugestão</option></select></label><label>Área<select name="area"><option>Dashboard</option><option>Performance</option><option>Metas</option><option>Recomendações</option><option>Metodologia</option></select></label><label>Dispositivo<select name="device"><option>Desktop</option><option>Tablet</option><option>Smartphone</option></select></label><label>E-mail opcional<input type="email" name="email" maxlength="254"></label></div><label>Descrição<textarea name="description" required maxlength="1500" rows="4"></textarea></label><label class="feedback-consent"><input type="checkbox" required> Autorizo o uso do relato para suporte e melhoria do produto.</label><button type="submit">Abrir e-mail para enviar</button></form></details></section>
+</main>
 
 
         <!-- ==================================================
@@ -1089,6 +1094,7 @@
 
 
     <script src="script.js"></script>
+    <script src="workspace.js"></script>
 
 </body>
 
