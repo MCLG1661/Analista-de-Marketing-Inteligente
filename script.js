@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         campaignAnalysis = analyzeCampaign(campaignData);
 
         renderDashboard(campaignAnalysis);
+        applyLanguage();
 
         initializeNavigation();
         initializeSearch();
@@ -1703,6 +1704,7 @@ function showApplicationError(
     dashboard.prepend(
         errorBox
     );
+    applyLanguage();
 
 }
 
