@@ -1,0 +1,32 @@
+name: Workspace smoke
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node --check script.js && node --check workspace.js
+      - run: |
+          python3 -m http.server 8000 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            const page = await browser.newPage({viewport:{width:1440,height:900}});
+            await page.goto('http://localhost:8000', {waitUntil:'domcontentloaded'});
+            await page.waitForFunction(() => document.querySelector('[data-kpi="roas"]').textContent.trim() === '3.08x');
+            if (await page.locator('#channelPerformance tr').count() !== 4) throw Error('Channel count');
+            await page.locator('.feedback-box summary').click();
+            await page.locator('#feedback-form textarea').fill('Teste de interface');
+            for (const width of [1440,390]) {
+              await page.setViewportSize({width,height:844});
+              if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw Error('Horizontal overflow at '+width);
+            }
+            await browser.close();
+          })().catch(e => {console.error(e);process.exit(1)});
+          JS

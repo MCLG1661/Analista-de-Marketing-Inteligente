@@ -17,6 +17,10 @@ O projeto simula um fluxo de Marketing Intelligence no qual dados de diferentes 
 🌐 **Aplicação online:**  
 https://analista-de-marketing-inteligente-t.vercel.app/
 
+## Experiência digital
+
+Interface executiva responsiva, navegação com seção ativa e assinatura institucional [Prime Performance Digital](https://primeperformancedigital.com.br/). O box de feedback abre uma mensagem no aplicativo de e-mail do usuário; não armazena relatos nem confirma entrega. O motor analítico determinístico permanece independente do Marketing Intelligence AI.
+
 ## English Overview
 
 Marketing Intelligence Analyst (MIA) is a JavaScript MVP that turns campaign data from JSON into KPIs, diagnoses, and recommendations in an executive dashboard. It demonstrates how campaign planning, monitoring, and post-campaign analysis can support marketing decisions.
