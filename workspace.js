@@ -19,8 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     const data = new FormData(form);
     const description = String(data.get('description')).trim();
-    if (!description) { form.elements.description.setCustomValidity('Descreva seu relato.'); form.elements.description.reportValidity(); return; }
-    const body = ['Produto: MIA', 'Categoria: '+data.get('category'), 'Área: '+data.get('area'), 'Dispositivo: '+data.get('device'), 'Descrição: '+description, 'Contato: '+(data.get('email') || 'Não informado')].join('\n');
+    if (!description) { form.elements.description.setCustomValidity(isEnglish() ? 'Describe your feedback.' : 'Descreva seu relato.'); form.elements.description.reportValidity(); return; }
+    const body = isEnglish() ? [
+      'Product: MIA', 'Category: ' + translateCopy(data.get('category')),
+      'Area: ' + translateCopy(data.get('area')), 'Device: ' + data.get('device'),
+      'Description: ' + description, 'Contact: ' + (data.get('email') || 'Not provided')
+    ].join('\n') : ['Produto: MIA', 'Categoria: '+data.get('category'), 'Área: '+data.get('area'), 'Dispositivo: '+data.get('device'), 'Descrição: '+description, 'Contato: '+(data.get('email') || 'Não informado')].join('\n');
     window.location.href = 'mailto:contato@primeperformancedigital.com.br?subject='+encodeURIComponent('[MIA] Feedback')+'&body='+encodeURIComponent(body);
   });
   form.elements.description.addEventListener('input', () => form.elements.description.setCustomValidity(''));
